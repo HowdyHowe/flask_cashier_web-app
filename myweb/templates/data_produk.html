@@ -1,0 +1,140 @@
+{% extends 'template.html' %}
+
+{% block content %}
+
+{% if psn %}
+<div class="alert alert-success alert-dismissible fade show" role="alert">
+    <strong>{{ psn }}</strong>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endif %}
+
+<button type="button" class="btn btn-light mt-3 mx-3" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+    Tambah Data
+</button>
+
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Tambah Data</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ url_for('dataproduk') }}" method="POST">
+                <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="formGroupExampleInput" class="form-label">Nama Produk</label>
+                            <input type="text" class="form-control" id="formGroupExampleInput"
+                                placeholder="masukkan nama produk" name="input-np" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formGroupExampleInput" class="form-label">Stok</label>
+                            <input type="text" class="form-control" id="formGroupExampleInput2"
+                                placeholder="masukkan jumlah stok" name="input-stok" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formGroupExampleInput2" class="form-label">Harga</label>
+                            <input type="text" class="form-control" id="formGroupExampleInput" name="input-harga" placeholder="masukkan harga" required>
+                        </div>
+                </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary">Add</button>
+                        </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-3 table-responsive" >
+    <table class="table table-dark table-striped table-align-middle">
+        <thead>
+            <tr>
+                <td>id barang</td>
+                <td>Nama Produk</td>
+                <td>Stok</td>
+                <td>Harga</td>
+                <td>Aksi</td>
+            </tr>
+        </thead>
+        <tbody>
+{% for rs in data %}
+            <tr class="align-middle">
+                <td>{{ loop.index }}</td>
+                <td>{{ rs.1 }}</td>
+                <td>{{ rs.2 }}</td>
+                <td>Rp. {{ rs.3 }}</td>
+                <td>
+                    <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#staticBackdrop{{ rs.0 }}">
+                        <a><img src="{{url_for('static', filename='edit-button.png')}}" alt="logo update" style="width:40px;"></a>
+                    </button>
+
+                    <button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#exampleModal{{ rs.0 }}">
+                        <a><img src="{{url_for('static', filename='delete.png')}}" alt="logo update" style="width:40px;"></a>
+                    </button>
+                </td>
+            </tr>
+            <div class="modal fade" id="staticBackdrop{{ rs.0 }}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+                aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="staticBackdropLabel">Edit Data</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form action="{{ url_for('updateproduk') }}" method="POST">
+                            <input type="hidden" name="id-barang" value="{{ rs.0 }}">
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label for="formGroupExampleInput" class="form-label">Nama Produk</label>
+                                    <input type="hidden" name="edit-input-np1" value="{{ rs.1 }}">
+                                    <input type="text" class="form-control" id="formGroupExampleInput"
+                                        placeholder="masukkan nama produk" name="edit-input-np" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="formGroupExampleInput" class="form-label">Stok</label>
+                                    <input type="hidden" name="edit-input-stok1" value="{{ rs.2 }}">
+                                    <input type="text" class="form-control" id="formGroupExampleInput2"
+                                        placeholder="masukkan jumlah stok" name="edit-input-stok" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="formGroupExampleInput2" class="form-label">Harga</label>
+                                    <input type="hidden" name="edit-input-harga1" value="{{ rs.3 }}">
+                                    <input type="text" class="form-control" id="formGroupExampleInput" name="edit-input-harga"
+                                        placeholder="masukkan harga" required>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                <button type="submit" class="btn btn-secondary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="exampleModal{{ rs.0 }}" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Apakah Anda Yakin Ingin Menghapus?</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form action="{{ url_for('deleteproduk') }}" method="POST">
+                                <input type="hidden" name="id-delete" value="{{ rs.0 }}">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                <button type="submit" class="btn btn-secondary">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+{% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock content %}

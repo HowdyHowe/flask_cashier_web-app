@@ -1,0 +1,22 @@
+{% extends 'template.html' %}
+
+{% block content %}
+
+<div class="container">
+<header class="py-5">
+    <div class="container px-4 px-lg-5 my-2">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">Selamat Datang Admin.</h1>
+            <p class="lead fw-normal text-white-50">Ayo Bekerja!</p>
+        </div>
+    </div>
+</header>
+    <div class="text-center">
+        <a type="button" class="btn fs-2 p-3" style="color:white;background-color:rgb(255, 111, 0)"
+            href="{{url_for('kasir')}}">Mulai Ngasir Sekarang
+        </a>
+    </div>
+    <img src="{{url_for('static', filename='manypeople.jpg')}}" alt="many people" style="width:100%;">
+</div>
+
+{% endblock content %}
